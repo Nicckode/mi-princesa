@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti, mi princesa 🤍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Azul Capri principal (favorito de ella) */
+      --capri: #00B8DF;
+      --capri-claro: #16C8EC;
+      --capri-brillo: #5CE1F6;
+      --capri-medio: #00A6CC;
+      --capri-profundo: #007694;
+      --capri-suave: #E3F7FC;
+
+      /* Paleta cálida y nostálgica de papelería */
+      --crema: #FAF6F0;
+      --arena: #E8DFD5;
+      --arena-clara: #F3ECE4;
+      --cafe: #4A3F35;
+      --cafe-suave: #66584B;
+      --rosa: #C89B8C;
+      --rosa-suave: #DFBFB4;
+      --azul-gris: #7B8FA1;
+      --dorado: #B59E7A;
+      --dorado-suave: #D2C1A5;
+
+      /* Sombras y fuentes */
+      --sombra-papel: 0 10px 28px rgba(74, 63, 53, 0.08), 0 2px 6px rgba(74, 63, 53, 0.05);
+      --sombra-elevada: 0 18px 40px rgba(0, 118, 148, 0.14), 0 4px 12px rgba(74, 63, 53, 0.08);
+      --font-titulos: 'Cormorant Garamond', Georgia, serif;
+      --font-cuerpo: 'Lora', Georgia, serif;
+      --font-firma: 'Caveat', cursive;
+      --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-cuerpo);
+      color: var(--cafe);
+      background-color: var(--crema);
+      background-image:
+        radial-gradient(rgba(181, 158, 122, 0.10) 0.7px, transparent 0.7px),
+        radial-gradient(circle at 12% 8%, rgba(0, 184, 223, 0.06), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(200, 155, 140, 0.08), transparent 40%);
+      background-size: 22px 22px, 100% 100%, 100% 100%;
+      min-height: 100vh;
+      line-height: 1.76;
+      overflow-x: hidden;
+    }
+
+    /* CABECERA AZUL CAPRI */
+    .cabecera {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #00A5CC 0%, #00B8DF 55%, #16C8EC 100%);
+      color: var(--crema);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 4px 18px rgba(0, 118, 148, 0.22), inset 0 1px 0 rgba(92, 225, 246, 0.6);
+    }
+
+    .cabecera-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cab-izq, .cab-der {
+      display: flex;
+      align-items: center;
+      min-width: 82px;
+    }
+
+    .cab-der {
+      justify-content: flex-end;
+    }
+
+    .cab-centro {
+      text-align: center;
+      user-select: none;
+    }
+
+    .cab-titulo {
+      margin: 0;
+      font-family: var(--font-titulos);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(0, 118, 148, 0.28);
+    }
+
+    .cab-sub {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(250, 246, 240, 0.92);
+      margin-top: 3px;
+    }
+
+    .btn-cab {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-cab:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-cab.icono {
+      padding: 0;
+      width: 36px;
+      height: 36px;
+      justify-content: center;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    /* VISTAS */
+    .vista {
+      display: none;
+      min-height: calc(100vh - 68px);
+      animation: aparecer 0.42s ease;
+    }
+
+    .vista.activa {
+      display: block;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* PANTALLA PRINCIPAL (HUB) */
+    .hub-wrap {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 46px 18px 60px;
+      text-align: center;
+    }
+
+    .hub-frase {
+      margin: 0 0 34px;
+      font-family: var(--font-titulos);
+      font-style: italic;
+      font-size: 1.38rem;
+      color: var(--cafe);
+      line-height: 1.45;
+    }
+
+    .sobres-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .sobre-card {
+      background: var(--arena-clara);
+      border: 1px solid var(--dorado);
+      border-radius: 12px;
+      padding: 28px 22px 24px;
+      box-shadow: var(--sombra-papel);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .sobre-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sombra-elevada);
+      border-color: var(--capri);
+    }
+
+    .sobre-card.abierto-2027 {
+      border-color: var(--capri);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--capri-suave) 100%);
+    }
+
+    .etiqueta-capri {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--capri-suave);
+      border: 1px solid rgba(0, 184, 223, 0.45);
+      color: var(--capri-profundo);
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .sobre-svg {
+      width: 224px;
+      margin: 0 auto 14px;
+      perspective: 700px;
+    }
+
+    .sobre-svg svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .solapa-grupo {
+      transform-box: fill-box;
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sobre-card.abriendo .solapa-grupo {
+      transform: rotateX(162deg);
+    }
+
+    .sobre-card.abriendo .hoja-interna {
+      transform: translateY(-18px);
+      transition: transform 0.5s ease 0.1s;
+    }
+
+    .sobre-titulo {
+      margin: 0;
+      font-family: var(--font-titulos);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--cafe);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.15;
+    }
+
+    .sobre-sub {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: var(--azul-gris);
+    }
+
+    .candado-svg {
+      width: 17px;
+      height: 17px;
+      color: var(--rosa);
+    }
+
+    .candado-svg.sacudir {
+      animation: sacudir 0.45s ease;
+    }
+
+    @keyframes sacudir {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-14deg); }
+      50% { transform: rotate(14deg); }
+      75% { transform: rotate(-8deg); }
+    }
+
+    .contador-fila {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--crema);
+      border: 1px solid var(--dorado-suave);
+    }
+
+    .cd-bloque {
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .cd-num {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--capri-profundo);
+      line-height: 1.1;
+    }
+
+    .cd-txt {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--azul-gris);
+      margin-top: 2px;
+    }
+
+    .cd-sep {
+      font-family: var(--font-ui);
+      color: var(--capri);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-top: -12px;
+    }
+
+    .nota-desbloqueado {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #00A6CC, #00C6EC);
+      color: #FFFFFF;
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(0, 184, 223, 0.35), inset 0 1px 0 var(--capri-brillo);
+    }
+
+    .pie-hub {
+      margin-top: 42px;
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--azul-gris);
+    }
+
+    /* HOJA DE CARTA */
+    .contenedor-carta {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 34px 16px 72px;
+    }
+
+    .encabezado-vista {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .linea-sepia {
+      width: 64px;
+      height: 1px;
+      background: var(--dorado);
+      margin: 0 auto 12px;
+    }
+
+    .titulo-vista {
+      margin: 0;
+      font-family: var(--font-titulos);
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--cafe);
+      line-height: 1.15;
+    }
+
+    .sub-vista {
+      margin: 6px 0 0;
+      font-size: 0.92rem;
+      color: var(--azul-gris);
+      font-style: italic;
+    }
+
+    .hoja-carta {
+      background: var(--crema);
+      border: 1px solid var(--dorado);
+      box-shadow: var(--sombra-papel);
+      padding: 44px 24px 40px;
+      position: relative;
+      border-radius: 6px;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(181, 158, 122, 0.16) 32px
+        );
+      background-position: 0 88px;
+    }
+
+    .hoja-carta.doble-marco {
+      outline: 1px solid rgba(181, 158, 122, 0.55);
+      outline-offset: -8px;
+      background-color: #FCF9F4;
+    }
+
+    @media (min-width: 640px) {
+      .hoja-carta {
+        padding: 58px 60px 50px;
+      }
+    }
+
+    .liston {
+      position: absolute;
+      top: 0;
+      left: 30px;
+      width: 15px;
+      height: 52px;
+      background: linear-gradient(180deg, var(--capri-claro), var(--capri-medio));
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+      box-shadow: 0 3px 8px rgba(0, 118, 148, 0.25);
+    }
+
+    .sello-esquina {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--rosa);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 3px 10px rgba(74, 63, 53, 0.18), inset 0 1px 4px rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 1rem;
+    }
+
+    .sello-esquina.capri {
+      background: linear-gradient(135deg, var(--capri-claro), var(--capri-profundo));
+    }
+
+    .carta-fecha {
+      text-align: right;
+      font-family: var(--font-firma);
+      font-size: 1.45rem;
+      color: var(--capri-profundo);
+      margin: 0 54px 18px 0;
+    }
+
+    .carta-saludo {
+      font-family: var(--font-titulos);
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--cafe);
+      margin: 0 0 18px;
+      line-height: 1.2;
+    }
+
+    .carta-texto {
+      font-family: var(--font-cuerpo);
+      font-size: 1rem;
+      line-height: 1.92;
+      color: var(--cafe);
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    .carta-firma {
+      margin: 34px 0 0;
+      text-align: right;
+    }
+
+    .firma-nombre {
+      display: block;
+      font-family: var(--font-firma);
+      font-size: 2.35rem;
+      font-weight: 600;
+      color: var(--capri-profundo);
+      line-height: 1.1;
+    }
+
+    .firma-fecha {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--azul-gris);
+      margin-top: 4px;
+    }
+
+    /* ÁLBUM POLAROID DE 10 FOTOS */
+    .album-cab {
+      text-align: center;
+      margin: 56px 0 34px;
+    }
+
+    .album-kicker {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--capri-profundo);
+      margin-bottom: 6px;
+    }
+
+    .album-titulo {
+      margin: 0;
+      font-family: var(--font-titulos);
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--cafe);
+    }
+
+    .album-sub {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: var(--azul-gris);
+      font-style: italic;
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 700px) {
+      .galeria-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 44px 32px;
+        align-items: start;
+      }
+      .galeria-grid .foto-card:nth-child(even) {
+        margin-top: 24px;
+      }
+    }
+
+    .foto-card {
+      background: #FCF9F4;
+      border: 1px solid var(--dorado-suave);
+      padding: 13px 13px 22px;
+      box-shadow: var(--sombra-papel);
+      position: relative;
+      cursor: pointer;
+      transform: rotate(var(--rot-base, 0deg));
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      margin: 0;
+      border-radius: 3px;
+    }
+
+    .foto-card:hover {
+      transform: rotate(0deg) translateY(-5px);
+      box-shadow: var(--sombra-elevada);
+      border-color: var(--capri);
+      z-index: 4;
+    }
+
+    .cinta {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(var(--cinta-rot, -2deg));
+      width: 74px;
+      height: 20px;
+      background: rgba(200, 155, 140, 0.42);
+      border: 1px solid rgba(200, 155, 140, 0.35);
+      pointer-events: none;
+    }
+
+    .foto-card:nth-child(even) .cinta {
+      background: rgba(0, 184, 223, 0.28);
+      border-color: rgba(0, 184, 223, 0.35);
+    }
+
+    .foto-marco {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--arena);
+      border: 1px solid var(--dorado-suave);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .foto-marco img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .foto-vacio {
+      padding: 24px;
+      text-align: center;
+      color: var(--cafe);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 100%;
+      background: var(--arena);
+      border: 1px dashed var(--dorado);
+    }
+
+    .foto-vacio strong {
+      font-family: var(--font-titulos);
+      font-size: 1.45rem;
+      color: var(--capri-profundo);
+    }
+
+    .foto-vacio span {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--azul-gris);
+    }
+
+    .foto-pie {
+      padding: 15px 6px 0;
+    }
+
+    .foto-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .foto-num {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--capri-profundo);
+      letter-spacing: 0.1em;
+    }
+
+    .foto-fecha {
+      font-family: var(--font-firma);
+      font-size: 1.24rem;
+      color: var(--rosa);
+      font-weight: 600;
+    }
+
+    .foto-etiqueta {
+      margin: 0 0 6px;
+      font-family: var(--font-titulos);
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--cafe);
+      line-height: 1.2;
+    }
+
+    .foto-texto {
+      margin: 0;
+      font-size: 0.91rem;
+      line-height: 1.65;
+      color: var(--cafe-suave);
+    }
+
+    .nav-pie {
+      margin-top: 52px;
+      padding-top: 26px;
+      border-top: 1px solid var(--dorado-suave);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    /* BOTONES */
+    .btn-capri {
+      appearance: none;
+      background: linear-gradient(135deg, #00C6EC, #00A6CC);
+      color: #FFFFFF;
+      border: 1px solid rgba(0, 118, 148, 0.35);
+      border-radius: 999px;
+      padding: 11px 26px;
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 184, 223, 0.32), inset 0 1px 0 var(--capri-brillo);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-capri:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .btn-borde {
+      appearance: none;
+      background: var(--crema);
+      color: var(--azul-gris);
+      border: 1px solid var(--dorado);
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-borde:hover {
+      background: var(--capri-suave);
+      color: var(--capri-profundo);
+      border-color: var(--capri);
+    }
+
+    /* VISTA 2: 2027 */
+    .vista-2027 {
+      background: linear-gradient(180deg, #E3F7FC 0%, #FAF6F0 36%, #F3ECE4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #canvas-destellos {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .vista-2027 .contenedor-carta {
+      position: relative;
+      z-index: 1;
+    }
+
+    .apertura-2027 {
+      margin: 0 0 24px;
+      padding: 14px 18px;
+      border-left: 3px solid var(--capri);
+      background: var(--capri-suave);
+      border-radius: 0 8px 8px 0;
+      font-family: var(--font-titulos);
+      font-style: italic;
+      font-size: 1.42rem;
+      line-height: 1.4;
+      color: var(--capri-profundo);
+    }
+
+    /* PROMESAS 2027 */
+    .tarjeta-promesas {
+      margin-top: 34px;
+      background: #FCF9F4;
+      border: 1px solid var(--dorado);
+      box-shadow: var(--sombra-papel);
+      padding: 32px 22px 28px;
+      border-radius: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .tarjeta-promesas {
+        padding: 38px 46px 34px;
+      }
+    }
+
+    .tarjeta-promesas h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-titulos);
+      font-size: 1.8rem;
+      color: var(--cafe);
+      text-align: center;
+    }
+
+    .tarjeta-promesas .sub {
+      margin: 0 0 18px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--azul-gris);
+      font-style: italic;
+    }
+
+    .progreso-wrap {
+      margin: 0 0 20px;
+    }
+
+    .progreso-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--capri-profundo);
+      margin-bottom: 6px;
+    }
+
+    .progreso-barra {
+      width: 100%;
+      height: 7px;
+      background: var(--arena);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progreso-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--capri-medio), var(--capri-claro));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .lista-promesas {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .item-promesa {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--arena);
+      cursor: pointer;
+    }
+
+    .item-promesa:last-child {
+      border-bottom: none;
+    }
+
+    .caja-check {
+      width: 21px;
+      height: 21px;
+      border: 1.8px solid var(--capri);
+      border-radius: 6px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #FFFFFF;
+      transition: background 0.2s ease;
+    }
+
+    .item-promesa.hecha .caja-check {
+      background: var(--capri);
+    }
+
+    .item-promesa.hecha .texto-promesa {
+      text-decoration: line-through;
+      color: var(--azul-gris);
+    }
+
+    /* TARJETA RASCABLE */
+    .tarjeta-rascable {
+      margin-top: 34px;
+      background: #FCF9F4;
+      border: 1px solid var(--dorado);
+      box-shadow: var(--sombra-papel);
+      padding: 32px 20px 28px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .tarjeta-rascable h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-titulos);
+      font-size: 1.75rem;
+      color: var(--cafe);
+    }
+
+    .tarjeta-rascable .sub {
+      margin: 0 0 18px;
+      font-size: 0.88rem;
+      color: var(--azul-gris);
+    }
+
+    .rascable-escenario {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      min-height: 210px;
+      margin: 0 auto;
+      border: 1px solid var(--dorado);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #FFFFFF, var(--capri-suave));
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .rascable-kicker {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rosa);
+      margin-bottom: 10px;
+    }
+
+    .rascable-mensaje {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.74;
+      color: var(--cafe);
+    }
+
+    #canvas-rascable {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.65s ease;
+      border-radius: 9px;
+    }
+
+    #canvas-rascable.revelado {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* VISOR AMPLIADO (LIGHTBOX) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(74, 63, 53, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox.abierto {
+      display: flex;
+    }
+
+    .lb-tarjeta {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--crema);
+      border: 1px solid var(--dorado);
+      border-radius: 8px;
+      padding: 14px 14px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .lb-img-caja {
+      width: 100%;
+      max-height: 58vh;
+      background: var(--arena);
+      border: 1px solid var(--dorado-suave);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    .lb-img-caja img {
+      max-width: 100%;
+      max-height: 58vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lb-info {
+      padding: 14px 8px 4px;
+      text-align: center;
+    }
+
+    .lb-meta {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--capri-profundo);
+    }
+
+    .lb-fecha {
+      font-family: var(--font-firma);
+      font-size: 1.28rem;
+      color: var(--rosa);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .lb-titulo {
+      margin: 2px 0 8px;
+      font-family: var(--font-titulos);
+      font-size: 1.65rem;
+      color: var(--cafe);
+    }
+
+    .lb-texto {
+      margin: 0 auto 16px;
+      max-width: 520px;
+      font-size: 0.94rem;
+      line-height: 1.72;
+      color: var(--cafe-suave);
+    }
+
+    .lb-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .lb-cerrar {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 246, 240, 0.5);
+      background: rgba(0, 118, 148, 0.85);
+      color: #FFFFFF;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--cafe);
+      color: var(--crema);
+      border: 1px solid var(--dorado);
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 150;
+      max-width: min(92vw, 440px);
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(74, 63, 53, 0.28);
+    }
+
+    .toast.ver {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- CABECERA SUPERIOR EN AZUL CAPRI -->
+  <header class="cabecera">
+    <div class="cabecera-inner">
+      <div class="cab-izq">
+        <button type="button" class="btn-cab oculto" id="btn-volver">← Sobres</button>
+      </div>
+      <div class="cab-centro">
+        <h1 class="cab-titulo" id="cab-titulo">Para ti, mi princesa 🤍</h1>
+        <span class="cab-sub" id="cab-sub">UN RINCÓN HECHO SOLO PARA LOS DOS</span>
+      </div>
+      <div class="cab-der">
+        <button type="button" class="btn-cab icono" id="btn-sonido" aria-label="Música suave" title="Música suave">
+          <svg id="ic-silencio" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="22" y1="9" x2="16" y2="15"></line>
+            <line x1="16" y1="9" x2="22" y2="15"></line>
+          </svg>
+          <svg id="ic-sonando" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PANTALLA PRINCIPAL: HUB DE LOS DOS SOBRES -->
+  <main class="vista activa" id="vista-hub">
+    <div class="hub-wrap">
+      <p class="hub-frase">Una carta para despedir todo lo que vivimos en 2026,<br>y otra para recibir juntos el año que empieza.</p>
+
+      <div class="sobres-lista">
+        <!-- Sobre 1: El último de 2026 -->
+        <article class="sobre-card" id="sobre-2026" role="button" tabindex="0" aria-label="Abrir El último de 2026">
+          <span class="etiqueta-capri">Ábrelo primero</span>
+          <div class="sobre-svg">
+            <svg viewBox="0 0 220 138" xmlns="http://www.w3.org/2000/svg">
+              <rect class="hoja-interna" x="24" y="16" width="172" height="90" rx="2" fill="#FAF6F0" stroke="#D2C1A5" stroke-width="1.4"/>
+              <rect x="8" y="14" width="204" height="114" rx="5" fill="#E8DFD5" stroke="#B59E7A" stroke-width="1.8"/>
+              <path d="M9 126 L110 64 L211 126" fill="#DED3C7" stroke="#B59E7A" stroke-width="1.3" stroke-linejoin="round"/>
+              <g class="solapa-grupo">
+                <path d="M9 16 L110 77 L211 16 Z" fill="#F3ECE4" stroke="#B59E7A" stroke-width="1.6" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(110,69)">
+                <circle cx="0" cy="0" r="22" fill="#C89B8C" stroke="#B59E7A" stroke-width="1.3"/>
+                <circle cx="0" cy="0" r="17.5" fill="none" stroke="#FAF6F0" stroke-width="0.9" stroke-opacity="0.75"/>
+                <text x="0" y="4.5" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="13.5" font-weight="700" fill="#FFFFFF">2026</text>
+              </g>
+            </svg>
+          </div>
+          <h2 class="sobre-titulo">El último de 2026</h2>
+          <p class="sobre-sub">Carta de despedida y nuestras diez fotografías</p>
+        </article>
+
+        <!-- Sobre 2: El primero de 2027 -->
+        <article class="sobre-card" id="sobre-2027" role="button" tabindex="0" aria-label="Sobre El primero de 2027">
+          <div class="sobre-svg">
+            <svg viewBox="0 0 220 138" xmlns="http://www.w3.org/2000/svg">
+              <rect class="hoja-interna" x="24" y="16" width="172" height="90" rx="2" fill="#FAF6F0" stroke="#D2C1A5" stroke-width="1.4"/>
+              <rect x="8" y="14" width="204" height="114" rx="5" fill="#E8DFD5" stroke="#B59E7A" stroke-width="1.8"/>
+              <path d="M9 126 L110 64 L211 126" fill="#DED3C7" stroke="#B59E7A" stroke-width="1.3" stroke-linejoin="round"/>
+              <g class="solapa-grupo">
+                <path d="M9 16 L110 77 L211 16 Z" fill="#F3ECE4" stroke="#B59E7A" stroke-width="1.6" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(110,69)">
+                <circle cx="0" cy="0" r="22" fill="#00B8DF" stroke="#007694" stroke-width="1.3"/>
+                <circle cx="0" cy="0" r="17.5" fill="none" stroke="#FAF6F0" stroke-width="0.9" stroke-opacity="0.85"/>
+                <text x="0" y="4.5" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="13.5" font-weight="700" fill="#FFFFFF">2027</text>
+              </g>
+            </svg>
+          </div>
+          <h2 class="sobre-titulo">
+            El primero de 2027
+            <svg class="candado-svg" id="candado-2027" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </h2>
+          <p class="sobre-sub" id="sub-2027">Se abre a la medianoche del 1 de enero (hora Colombia)</p>
+          <div id="contador-hub"></div>
+        </article>
+      </div>
+
+      <p class="pie-hub">Un mismo enlace · 2026 → 2027</p>
+    </div>
+  </main>
+
+  <!-- VISTA 1: EL ÚLTIMO DE 2026 -->
+  <section class="vista" id="vista-2026">
+    <div class="contenedor-carta">
+      <div class="encabezado-vista">
+        <div class="linea-sepia"></div>
+        <h2 class="titulo-vista">El último de 2026</h2>
+        <p class="sub-vista">31 de diciembre de 2026</p>
+      </div>
+
+      <article class="hoja-carta">
+        <div class="liston" aria-hidden="true"></div>
+        <div class="sello-esquina" aria-hidden="true">🤍</div>
+        <p class="carta-fecha">31 de diciembre de 2026</p>
+        <h3 class="carta-saludo">Mi princesa,</h3>
+        <p class="carta-texto">Se va el 2026 y no quería cerrarlo sin escribirte despacio lo mucho que significas para mí.
+
+Gracias por haber coincidido en esta vida. Todavía me acuerdo de cuando no éramos oficiales y aun así no parábamos de decirnos cuánto nos gustábamos. Y después llegó el 13 de abril de 2026 —el día que más había esperado toda mi vida— cuando por fin pude llamarte mi princesa, queriendo desde el primer momento que te sintieras amada, tranquila y cuidada.
+
+Lo que más me gustó de este año no fueron solo los planes grandes, sino lo real de compartir contigo: los días buenos y también los complicados, cada viaje, cada risa y esa forma tan tuya de hacerme sentir en casa sin importar dónde estemos.
+
+Aquí abajo guardé diez fotos de nuestra historia. Míralas despacio, que cuando den las doce nos espera el segundo sobre.</p>
+        <div class="carta-firma">
+          <span class="firma-nombre" id="firma-2026">Con todo mi amor, tuyo siempre</span>
+        </div>
+      </article>
+
+      <div class="album-cab">
+        <span class="album-kicker">Nuestra galería de 2026</span>
+        <h2 class="album-titulo">Diez recuerdos con tu nombre</h2>
+        <p class="album-sub">Toca cualquier fotografía para verla ampliada</p>
+      </div>
+
+      <div class="galeria-grid" id="galeria-grid"></div>
+
+      <div class="nav-pie">
+        <p id="contador-pie-2026" style="margin:0; font-size:0.9rem; color:var(--cafe-suave); max-width:460px;"></p>
+        <button type="button" class="btn-capri" id="btn-volver-2026">Volver a los sobres</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA 2: EL PRIMERO DE 2027 -->
+  <section class="vista vista-2027" id="vista-2027">
+    <canvas id="canvas-destellos" aria-hidden="true"></canvas>
+    <div class="contenedor-carta">
+      <div class="encabezado-vista">
+        <div class="linea-sepia" style="background:var(--capri);"></div>
+        <h2 class="titulo-vista">El primero de 2027</h2>
+        <p class="sub-vista">1 de enero de 2027</p>
+      </div>
+
+      <article class="hoja-carta doble-marco">
+        <div class="liston" aria-hidden="true"></div>
+        <div class="sello-esquina capri" aria-hidden="true">✨</div>
+        <p class="carta-fecha">1 de enero de 2027</p>
+        <blockquote class="apertura-2027">Todo el mundo brinda por lo que viene… pero mi primer deseo de 2027 ya tiene nombre, y eres tú, mi princesa.</blockquote>
+        <p class="carta-texto">Mi amor,
+
+Feliz 2027. El 13 de abril de 2026 cambió todo y le dio sentido a mi año entero. No te pido un 2027 perfecto ni sin días pesados; lo que quiero es que sigamos sabiendo cuidarnos cuando algo salga mal, igual que aquel día del bolso perdido que terminó con los dos viendo un partido juntos en mi sala, o aquel día en el bus donde te dormiste en mi pecho camino a tus clases.
+
+Este año descubrí que las cosas simples contigo se volvieron casa: pasar un día random en el local con tu familia y salir a dar vueltas por Madrid, los nervios bonitos antes de ser oficiales, el SOFA juntos, Barranquilla haciendo el deporte que nos unió y conociendo al resto de tu familia.
+
+Cada vez que veo un atardecer me acuerdo del reflejo en tus ojos, y nuestro Día de Velitas fue para mí la confirmación de que elegí a la mujer que ilumina mi camino con amor, confianza y protección.
+
+Me ilusiona muchísimo todo lo que nos falta por vivir este año: nuestros grandes sueños pendientes de ir a Brasil y a Disney Park, más tardes cualquiera, más viajes y seguir eligiéndonos mes a mes.
+
+Gracias por quedarte, por confiar en mí, por ser mi paz y mi lugar favorito. Feliz 2027, mi amor. Te elijo hoy y te elijo en todo lo que nos toca vivir.</p>
+        <div class="carta-firma">
+          <span class="firma-nombre" id="firma-2027">Con todo mi amor, tuyo siempre</span>
+          <span class="firma-fecha">1 de enero de 2027</span>
+        </div>
+      </article>
+
+      <!-- Lista interactiva de deseos y promesas -->
+      <section class="tarjeta-promesas">
+        <h3>Nuestros deseos y promesas para 2027</h3>
+        <p class="sub">Para ir marcándolos juntos a lo largo del año</p>
+        <div class="progreso-wrap">
+          <div class="progreso-meta">
+            <span>Progreso del año</span>
+            <span id="progreso-texto">0 / 8</span>
+          </div>
+          <div class="progreso-barra">
+            <div class="progreso-fill" id="progreso-fill"></div>
+          </div>
+        </div>
+        <ul class="lista-promesas" id="lista-promesas"></ul>
+      </section>
+
+      <!-- Tarjeta rascable sorpresa -->
+      <section class="tarjeta-rascable">
+        <h3>Rasca para descubrir tu sorpresa</h3>
+        <p class="sub">Desliza tu dedo sobre la lámina Capri y dorada</p>
+        <div class="rascable-escenario">
+          <span class="rascable-kicker">Vale especial · 2027</span>
+          <p class="rascable-mensaje">Vale por nuestro primer plan grande de 2027 — una cita planeada 100% por mí de principio a fin, más nuestra promesa oficial de empezar a ahorrar y tachar Brasil y Disney Park de nuestra lista. Y hoy, apenas termines de leer esto, búscame para darte el abrazo más fuerte del mundo (y tu primer detalle real de 2027). Te amo infinito, mi princesa.</p>
+          <canvas id="canvas-rascable"></canvas>
+        </div>
+      </section>
+
+      <div class="nav-pie">
+        <button type="button" class="btn-borde" id="btn-volver-2027">← Volver a los sobres</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISOR AMPLIADO (LIGHTBOX) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button type="button" class="lb-cerrar" id="lb-cerrar" aria-label="Cerrar">×</button>
+    <div class="lb-tarjeta">
+      <div class="lb-img-caja" id="lb-img-caja"></div>
+      <div class="lb-info">
+        <span class="lb-meta" id="lb-meta">01 / 10</span>
+        <span class="lb-fecha" id="lb-fecha"></span>
+        <h3 class="lb-titulo" id="lb-titulo"></h3>
+        <p class="lb-texto" id="lb-texto"></p>
+        <div class="lb-nav">
+          <button type="button" class="btn-borde" id="lb-ant">← Anterior</button>
+          <button type="button" class="btn-borde" id="lb-sig">Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       CONFIGURACIÓN DIRECTA (puedes editar estos valores si lo necesitas)
+       Guarda tus imágenes en la misma carpeta que este index.html:
+       foto1.jpg, foto2.jpg, foto3.jpg ... foto10.jpg
+       ===================================================================== */
+    const CONFIG_CARTA = {
+      tituloSuperior: "Para ti, mi princesa 🤍",
+      subtituloSuperior: "UN RINCÓN HECHO SOLO PARA LOS DOS",
+      carpetaFotos: "", // ruta relativa al mismo nivel que index.html
+      fechaDesbloqueo: "2027-01-01T00:00:00-05:00", // medianoche 1 ene 2027 (Colombia UTC-5)
+      firma: "Con todo mi amor, tuyo siempre"
+    };
+
+    const MIS_FOTOS = [
+      {
+        archivo: "foto1.jpg",
+        numero: "01 / 10",
+        fecha: "",
+        titulo: "Antes de ser oficiales",
+        texto: "Nuestro momento más bonito y recordado antes de ser oficiales, cuando no parábamos de decirnos cuánto nos gustábamos."
+      },
+      {
+        archivo: "foto2.jpg",
+        numero: "02 / 10",
+        fecha: "13 de abril de 2026",
+        titulo: "13 de abril de 2026",
+        texto: "El día que más había esperado toda mi vida. El día que te hice mi princesa 🤍 y que más quería hacerte sentir amada."
+      },
+      {
+        archivo: "foto3.jpg",
+        numero: "03 / 10",
+        fecha: "",
+        titulo: "Un día en el local y Madrid",
+        texto: "Un día random en el local compartiendo con tu familia una parte especial y diaria de tu día a día. Recuerda que salimos a Madrid a dar vueltas después de eso."
+      },
+      {
+        archivo: "foto4.jpg",
+        numero: "04 / 10",
+        fecha: "",
+        titulo: "El partido en mi sala",
+        texto: "El día que planeamos de todo pero se nos extravió tu bolso, y para aliviar tu dolor y tu pérdida solo quería complacerte. Terminamos cansados, pero al final del día juntos viendo el partido en mi sala."
+      },
+      {
+        archivo: "foto5.jpg",
+        numero: "05 / 10",
+        fecha: "",
+        titulo: "Nuestro primer viaje",
+        texto: "Nuestro primer viaje prácticamente solos para compartir y con una parte de tu familia, disfrutando nuestra felicidad en otro lugar."
+      },
+      {
+        archivo: "foto6.jpg",
+        numero: "06 / 10",
+        fecha: "",
+        titulo: "Cuidándote rumbo a clases",
+        texto: "Un día donde te sentías vulnerable y yo solo quería acompañarte a tus clases, donde disfrutaba que durmieras en mi pecho viendo cómo confías en mí."
+      },
+      {
+        archivo: "foto7.jpg",
+        numero: "07 / 10",
+        fecha: "",
+        titulo: "Nuestro día en el SOFA",
+        texto: "Otro feliz día a tu lado, mi princesa, cumpliendo el sueño de ir al SOFA con la persona que más amo."
+      },
+      {
+        archivo: "foto8.jpg",
+        numero: "08 / 10",
+        fecha: "Puerto Mocho, Barranquilla",
+        titulo: "Nuestro segundo gran viaje",
+        texto: "Nuestro segundo gran viaje para hacer el deporte por el cual nos conocimos y también para conocer al resto de tu familia. Cómo adoré ese viaje junto a ti."
+      },
+      {
+        archivo: "foto9.jpg",
+        numero: "09 / 10",
+        fecha: "",
+        titulo: "El atardecer en tus ojos",
+        texto: "Cuando veo el atardecer solo puedo pensar que de todos los atardeceres, los más bonitos son los que he visto arder en el reflejo de tus ojos. Y no hay mejor foto que represente cuán bonito es nuestro amor que el atardecer detrás de nosotros. Es perfecto."
+      },
+      {
+        archivo: "foto10.jpg",
+        numero: "10 / 10",
+        fecha: "Día de Velitas",
+        titulo: "Nuestro primer Día de Velitas",
+        texto: "Un día que siempre en mi vida quise pasar con mi persona favorita. Yo siempre me decía: el día que pase un Día de Velitas es porque esa mujer prende e ilumina mi ser, mi alma y mi camino con su amor, confianza y protección. Es la mujer que elegí y que me eligió para seguir juntos. Y esa eres tú, mi princesa; yo sé que te imaginas y sabes cuánto te adoro y te amo."
+      }
+    ];
+
+    (function () {
+      'use strict';
+
+      const EXTS = [".jpg", ".JPG", ".jpeg", ".JPEG", ".png", ".PNG", ".webp", ".WEBP"];
+      const PROMESAS_KEY = "promesas_2027_capri_v1";
+      const PROMESAS_BASE = [
+        { id: "p1", texto: "Celebrar nuestro primer aniversario este 13 de abril de 2027 como se merece.", hecha: false },
+        { id: "p2", texto: "Cumplir juntos nuestro viaje soñado a Brasil.", hecha: false },
+        { id: "p3", texto: "Ir de la mano a Disney Park y tomarnos mil fotos allí.", hecha: false },
+        { id: "p4", texto: "Volver a prender las velitas juntos cada diciembre y pedir nuevos deseos.", hecha: false },
+        { id: "p5", texto: "No irnos a dormir peleados sin recordar que siempre estamos del mismo lado.", hecha: false },
+        { id: "p6", texto: "Acompañarte en tus días difíciles sin presionar, solo abrazándote y estando ahí.", hecha: false },
+        { id: "p7", texto: "Recrear nuestra foto favorita de 2026 en diciembre de 2027 para ver cuánto crecimos.", hecha: false },
+        { id: "p8", texto: "Seguir teniendo planes improvisados, vueltas sin prisa y tardes viendo partidos en la sala.", hecha: false }
+      ];
+
+      let promesas = cargarPromesas();
+      let resueltas = {};
+      let lbIndice = 0;
+      let destellosRAF = null;
+      let confeti = [];
+      let audioCtx = null;
+      let sonidoOn = false;
+      let touchX = 0;
+
+      function cargarPromesas() {
+        try {
+          const raw = localStorage.getItem(PROMESAS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length === PROMESAS_BASE.length) return parsed;
+          }
+        } catch (e) {}
+        return PROMESAS_BASE.map(p => ({ ...p }));
+      }
+
+      function guardarPromesas() {
+        try { localStorage.setItem(PROMESAS_KEY, JSON.stringify(promesas)); } catch (e) {}
+      }
+
+      function mostrarToast(txt, duracion = 3200) {
+        const el = document.getElementById("toast");
+        el.textContent = txt;
+        el.classList.add("ver");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("ver"), duracion);
+      }
+
+      function sonarCajaMusical() {
+        if (!sonidoOn) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const notas = [392, 493.88, 587.33, 783.99];
+          const ahora = audioCtx.currentTime;
+          notas.forEach((f, i) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(f, ahora + i * 0.09);
+            g.gain.setValueAtTime(0.0001, ahora + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.055, ahora + i * 0.09 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, ahora + i * 0.09 + 0.72);
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start(ahora + i * 0.09);
+            osc.stop(ahora + i * 0.09 + 0.76);
+          });
+        } catch (e) {}
+      }
+
+      /* Respaldo inteligente de rutas para PC y Netlify/Linux */
+      function construirCandidatos(foto, idx) {
+        const n = idx + 1;
+        const set = new Set();
+        set.add(CONFIG_CARTA.carpetaFotos + foto.archivo);
+        EXTS.forEach(ext => set.add(CONFIG_CARTA.carpetaFotos + `foto${n}${ext}`));
+        EXTS.forEach(ext => set.add(CONFIG_CARTA.carpetaFotos + `Foto${n}${ext}`));
+        EXTS.forEach(ext => set.add(`fotos/foto${n}${ext}`));
+        return Array.from(set);
+      }
+
+      function renderGaleria() {
+        const grid = document.getElementById("galeria-grid");
+        grid.innerHTML = "";
+
+        MIS_FOTOS.forEach((foto, idx) => {
+          const card = document.createElement("figure");
+          card.className = "foto-card";
+          card.style.setProperty("--rot-base", idx % 2 === 0 ? "-0.9deg" : "0.9deg");
+          card.style.setProperty("--cinta-rot", idx % 2 === 0 ? "-2.2deg" : "2.2deg");
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+
+          const marco = document.createElement("div");
+          marco.className = "foto-marco";
+
+          const candidatos = construirCandidatos(foto, idx);
+          const img = document.createElement("img");
+          img.alt = foto.titulo;
+          img.dataset.tryIdx = "0";
+
+          if (resueltas[idx]) {
+            img.src = resueltas[idx];
+            marco.appendChild(img);
+          } else {
+            img.onload = () => { resueltas[idx] = img.src; };
+            img.onerror = () => {
+              const next = parseInt(img.dataset.tryIdx || "0", 10) + 1;
+              if (next < candidatos.length) {
+                img.dataset.tryIdx = String(next);
+                img.src = candidatos[next];
+              } else {
+                marco.innerHTML = `
+                  <div class="foto-vacio">
+                    <strong>Foto ${idx + 1}</strong>
+                    <span>${foto.archivo}</span>
+                  </div>`;
+              }
+            };
+            img.src = candidatos[0];
+            marco.appendChild(img);
+          }
+
+          card.innerHTML = `<div class="cinta" aria-hidden="true"></div>`;
+          card.appendChild(marco);
+
+          const pie = document.createElement("figcaption");
+          pie.className = "foto-pie";
+          pie.innerHTML = `
+            <div class="foto-meta">
+              <span class="foto-num">${foto.numero}</span>
+              ${foto.fecha ? `<span class="foto-fecha">${foto.fecha}</span>` : ""}
+            </div>
+            <h3 class="foto-etiqueta">${foto.titulo}</h3>
+            <p class="foto-texto">${foto.texto}</p>
+          `;
+          card.appendChild(pie);
+
+          card.addEventListener("click", () => abrirLightbox(idx));
+          card.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirLightbox(idx); }
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function abrirLightbox(idx) {
+        lbIndice = idx;
+        actualizarLightbox();
+        document.getElementById("lightbox").classList.add("abierto");
+      }
+
+      function actualizarLightbox() {
+        const foto = MIS_FOTOS[lbIndice];
+        const caja = document.getElementById("lb-img-caja");
+        caja.innerHTML = "";
+        if (resueltas[lbIndice]) {
+          const img = document.createElement("img");
+          img.src = resueltas[lbIndice];
+          img.alt = foto.titulo;
+          caja.appendChild(img);
+        } else {
+          caja.innerHTML = `<div class="foto-vacio" style="min-height:240px;"><strong>Foto ${lbIndice + 1}</strong><span>${foto.archivo}</span></div>`;
+        }
+        document.getElementById("lb-meta").textContent = foto.numero;
+        document.getElementById("lb-fecha").textContent = foto.fecha || "";
+        document.getElementById("lb-titulo").textContent = foto.titulo;
+        document.getElementById("lb-texto").textContent = foto.texto;
+      }
+
+      function cerrarLightbox() {
+        document.getElementById("lightbox").classList.remove("abierto");
+      }
+
+      function renderPromesas() {
+        const ul = document.getElementById("lista-promesas");
+        ul.innerHTML = "";
+        let hechas = 0;
+
+        promesas.forEach(p => {
+          if (p.hecha) hechas++;
+          const li = document.createElement("li");
+          li.className = "item-promesa" + (p.hecha ? " hecha" : "");
+          li.innerHTML = `
+            <span class="caja-check">${p.hecha ? "✓" : ""}</span>
+            <span class="texto-promesa">${p.texto}</span>
+          `;
+          li.addEventListener("click", () => {
+            p.hecha = !p.hecha;
+            guardarPromesas();
+            renderPromesas();
+          });
+          ul.appendChild(li);
+        });
+
+        const pct = Math.round((hechas / promesas.length) * 100);
+        document.getElementById("progreso-texto").textContent = `${hechas} / ${promesas.length}`;
+        document.getElementById("progreso-fill").style.width = `${pct}%`;
+      }
+
+      function restante() {
+        const objetivo = new Date(CONFIG_CARTA.fechaDesbloqueo).getTime();
+        const diff = objetivo - Date.now();
+        if (isNaN(objetivo) || diff <= 0) return { total: 0, d: 0, h: 0, m: 0, s: 0 };
+        return {
+          total: diff,
+          d: Math.floor(diff / 86400000),
+          h: Math.floor((diff % 86400000) / 3600000),
+          m: Math.floor((diff % 3600000) / 60000),
+          s: Math.floor((diff % 60000) / 1000)
+        };
+      }
+
+      function estaDesbloqueado() {
+        return restante().total <= 0;
+      }
+
+      function htmlContador(r) {
+        const p = n => String(n).padStart(2, "0");
+        return `
+          <div class="contador-fila">
+            <div class="cd-bloque"><span class="cd-num">${r.d}</span><span class="cd-txt">Días</span></div>
+            <span class="cd-sep">·</span>
+            <div class="cd-bloque"><span class="cd-num">${p(r.h)}</span><span class="cd-txt">Horas</span></div>
+            <span class="cd-sep">·</span>
+            <div class="cd-bloque"><span class="cd-num">${p(r.m)}</span><span class="cd-txt">Min</span></div>
+            <span class="cd-sep">·</span>
+            <div class="cd-bloque"><span class="cd-num">${p(r.s)}</span><span class="cd-txt">Seg</span></div>
+          </div>`;
+      }
+
+      function actualizarContadores() {
+        const r = restante();
+        const abierto = estaDesbloqueado();
+        const candado = document.getElementById("candado-2027");
+        const sub = document.getElementById("sub-2027");
+        const hub = document.getElementById("contador-hub");
+        const pie = document.getElementById("contador-pie-2026");
+        const sobre = document.getElementById("sobre-2027");
+
+        if (abierto) {
+          candado.style.display = "none";
+          sobre.classList.add("abierto-2027");
+          sub.textContent = "¡Ya es 2027! Tu carta te está esperando";
+          hub.innerHTML = `<span class="nota-desbloqueado">Abrir El primero de 2027 ✨</span>`;
+          if (pie) pie.textContent = "El sobre «El primero de 2027» ya está abierto y listo para ti.";
+        } else {
+          candado.style.display = "inline-block";
+          sobre.classList.remove("abierto-2027");
+          sub.textContent = "Se abre a la medianoche del 1 de enero (hora Colombia)";
+          hub.innerHTML = htmlContador(r);
+          if (pie) pie.textContent = "Cuando den las 12:00 a.m. regresa a los sobres: te espera El primero de 2027.";
+        }
+      }
+
+      function mostrarVista(id) {
+        document.querySelectorAll(".vista").forEach(v => v.classList.remove("activa"));
+        document.getElementById(id).classList.add("activa");
+        document.getElementById("btn-volver").classList.toggle("oculto", id === "vista-hub");
+        if (id === "vista-2027") {
+          iniciarDestellos();
+          setTimeout(iniciarRascable, 90);
+        } else {
+          detenerDestellos();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function lanzarConfeti() {
+        const colores = ["#00B8DF", "#5CE1F6", "#C89B8C", "#B59E7A", "#FAF6F0"];
+        const w = window.innerWidth;
+        for (let i = 0; i < 65; i++) {
+          confeti.push({
+            x: w * 0.5 + (Math.random() - 0.5) * 180,
+            y: window.innerHeight * 0.62,
+            vx: (Math.random() - 0.5) * 7,
+            vy: -4 - Math.random() * 6,
+            r: 3 + Math.random() * 3.5,
+            a: 1,
+            color: colores[Math.floor(Math.random() * colores.length)]
+          });
+        }
+      }
+
+      function iniciarDestellos() {
+        const canvas = document.getElementById("canvas-destellos");
+        const reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reducir) return;
+
+        const ajustar = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        };
+        ajustar();
+        window.addEventListener("resize", ajustar);
+
+        const ctx = canvas.getContext("2d");
+        const colores = ["#00B8DF", "#FAF6F0", "#B59E7A", "#C89B8C"];
+        let particulas = [];
+        let cuadro = 0;
+
+        const estallar = () => {
+          const cx = canvas.width * (0.14 + Math.random() * 0.72);
+          const cy = canvas.height * (0.10 + Math.random() * 0.34);
+          const color = colores[Math.floor(Math.random() * colores.length)];
+          for (let i = 0; i < 24; i++) {
+            const ang = (Math.PI * 2 * i) / 24 + Math.random() * 0.2;
+            const vel = 1 + Math.random() * 2.2;
+            particulas.push({
+              x: cx, y: cy,
+              vx: Math.cos(ang) * vel,
+              vy: Math.sin(ang) * vel,
+              a: 0.9, r: 1.5 + Math.random() * 1.6,
+              color
+            });
+          }
+        };
+
+        const loop = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          cuadro++;
+          if (cuadro % 95 === 1) estallar();
+
+          for (let i = particulas.length - 1; i >= 0; i--) {
+            const p = particulas[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.02;
+            p.a -= 0.012;
+            if (p.a <= 0) { particulas.splice(i, 1); continue; }
+            ctx.globalAlpha = p.a;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          for (let i = confeti.length - 1; i >= 0; i--) {
+            const c = confeti[i];
+            c.x += c.vx;
+            c.y += c.vy;
+            c.vy += 0.14;
+            c.a -= 0.012;
+            if (c.a <= 0) { confeti.splice(i, 1); continue; }
+            ctx.globalAlpha = c.a;
+            ctx.fillStyle = c.color;
+            ctx.fillRect(c.x, c.y, c.r * 1.8, c.r);
+          }
+
+          ctx.globalAlpha = 1;
+          destellosRAF = requestAnimationFrame(loop);
+        };
+
+        cancelAnimationFrame(destellosRAF);
+        loop();
+      }
+
+      function detenerDestellos() {
+        cancelAnimationFrame(destellosRAF);
+      }
+
+      function iniciarRascable() {
+        const canvas = document.getElementById("canvas-rascable");
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = Math.max(240, Math.floor(rect.width));
+        const h = Math.max(190, Math.floor(rect.height));
+        canvas.width = w;
+        canvas.height = h;
+        canvas.classList.remove("revelado");
+
+        const ctx = canvas.getContext("2d");
+        ctx.globalCompositeOperation = "source-over";
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, "#00B8DF");
+        g.addColorStop(0.52, "#0089AD");
+        g.addColorStop(1, "#B59E7A");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(250, 246, 240, 0.72)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(10, 10, w - 20, h - 20);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = '600 18px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("Rasca aquí con tu dedo ✨", w / 2, h / 2);
+
+        let raspando = false;
+        const raspar = (cx, cy) => {
+          if (canvas.classList.contains("revelado")) return;
+          const r = canvas.getBoundingClientRect();
+          const x = (cx - r.left) * (canvas.width / r.width);
+          const y = (cy - r.top) * (canvas.height / r.height);
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.beginPath();
+          ctx.arc(x, y, 26, 0, Math.PI * 2);
+          ctx.fill();
+
+          const data = ctx.getImageData(0, 0, w, h).data;
+          let limpios = 0;
+          for (let i = 3; i < data.length; i += 24) if (data[i] < 128) limpios++;
+          if (limpios / (data.length / 24) >= 0.45) {
+            canvas.classList.add("revelado");
+            lanzarConfeti();
+            mostrarToast("¡Feliz 2027, mi princesa! 🤍");
+          }
+        };
+
+        canvas.onpointerdown = e => { raspando = true; raspar(e.clientX, e.clientY); };
+        canvas.onpointermove = e => { if (raspando) raspar(e.clientX, e.clientY); };
+        window.addEventListener("pointerup", () => { raspando = false; });
+      }
+
+      /* Inicialización de textos desde CONFIG_CARTA */
+      document.getElementById("cab-titulo").textContent = CONFIG_CARTA.tituloSuperior;
+      document.getElementById("cab-sub").textContent = CONFIG_CARTA.subtituloSuperior;
+      document.getElementById("firma-2026").textContent = CONFIG_CARTA.firma;
+      document.getElementById("firma-2027").textContent = CONFIG_CARTA.firma;
+
+      /* Eventos de sobres */
+      document.getElementById("sobre-2026").addEventListener("click", function () {
+        this.classList.add("abriendo");
+        sonarCajaMusical();
+        setTimeout(() => { this.classList.remove("abriendo"); mostrarVista("vista-2026"); }, 420);
+      });
+
+      document.getElementById("sobre-2027").addEventListener("click", function () {
+        if (estaDesbloqueado()) {
+          this.classList.add("abriendo");
+          sonarCajaMusical();
+          setTimeout(() => { this.classList.remove("abriendo"); mostrarVista("vista-2027"); }, 420);
+        } else {
+          const r = restante();
+          const horasTotales = r.d * 24 + r.h;
+          const c = document.getElementById("candado-2027");
+          c.classList.remove("sacudir");
+          void c.offsetWidth;
+          c.classList.add("sacudir");
+          mostrarToast(`Aún faltan ${horasTotales} h ${r.m} m para abrir tu primer regalo de 2027. Mientras tanto, lee con calma El último de 2026.`, 4000);
+        }
+      });
+
+      document.getElementById("btn-volver").addEventListener("click", () => mostrarVista("vista-hub"));
+      document.getElementById("btn-volver-2026").addEventListener("click", () => mostrarVista("vista-hub"));
+      document.getElementById("btn-volver-2027").addEventListener("click", () => mostrarVista("vista-hub"));
+
+      document.getElementById("btn-sonido").addEventListener("click", () => {
+        sonidoOn = !sonidoOn;
+        document.getElementById("ic-silencio").style.display = sonidoOn ? "none" : "block";
+        document.getElementById("ic-sonando").style.display = sonidoOn ? "block" : "none";
+        if (sonidoOn) {
+          sonarCajaMusical();
+          mostrarToast("Música suave activada");
+        }
+      });
+
+      document.getElementById("lb-cerrar").addEventListener("click", cerrarLightbox);
+      document.getElementById("lb-ant").addEventListener("click", () => {
+        lbIndice = (lbIndice - 1 + MIS_FOTOS.length) % MIS_FOTOS.length;
+        actualizarLightbox();
+      });
+      document.getElementById("lb-sig").addEventListener("click", () => {
+        lbIndice = (lbIndice + 1) % MIS_FOTOS.length;
+        actualizarLightbox();
+      });
+
+      const lb = document.getElementById("lightbox");
+      lb.addEventListener("touchstart", e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+      lb.addEventListener("touchend", e => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 45) {
+          if (dx < 0) document.getElementById("lb-sig").click();
+          else document.getElementById("lb-ant").click();
+        }
+      }, { passive: true });
+      document.addEventListener("keydown", e => {
+        if (!lb.classList.contains("abierto")) return;
+        if (e.key === "Escape") cerrarLightbox();
+        if (e.key === "ArrowLeft") document.getElementById("lb-ant").click();
+        if (e.key === "ArrowRight") document.getElementById("lb-sig").click();
+      });
+
+      renderGaleria();
+      renderPromesas();
+      actualizarContadores();
+      setInterval(actualizarContadores, 1000);
+    })();
+  </script>
+</body>
+</html>
